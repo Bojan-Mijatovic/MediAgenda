@@ -12,7 +12,7 @@ import { AgendaResource } from '../../../shared/models/agenda.models';
       <thead><tr><th style="width: 32px"><input type="checkbox" aria-label="Seleziona tutte" /></th><th>Codice</th><th>Descrizione</th></tr></thead>
       <tbody>
         @for (r of resources; track r.code) {
-          <tr><td><input type="checkbox" [attr.aria-label]="r.code" /></td><td>{{ r.code }}</td><td>{{ r.code }}</td></tr>
+          <tr><td><input type="checkbox" [attr.aria-label]="r.code" /></td><td>{{ r.code }}</td><td>{{ r.description }}</td></tr>
         } @empty {
           <tr><td colspan="3" class="muted">Nessuna risorsa: seleziona una struttura.</td></tr>
         }
