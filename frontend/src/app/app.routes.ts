@@ -6,4 +6,8 @@ export const routes: Routes = [
     path: 'agenda',
     loadComponent: () => import('./features/agenda/search-mask/search-mask.component').then((m) => m.SearchMaskComponent),
   },
+  {
+    path: 'prenotazioni',
+    loadComponent: () => import('./features/booking/booking-list.component').then((m) => m.BookingListComponent),
+  },
 ];
