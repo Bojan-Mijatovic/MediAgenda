@@ -19,6 +19,6 @@ public class StructureController {
 
     @GetMapping
     public List<Structure> search(@RequestParam(defaultValue = "") String q) {
-        return structures.findTop10ByIdContainingIgnoreCaseOrNameContainingOrderByIdAsc(q, q);
+        return structures.findTop10ByIdContainingIgnoreCaseOrNameContainingIgnoreCaseOrderByIdAsc(q, q);
     }
 }

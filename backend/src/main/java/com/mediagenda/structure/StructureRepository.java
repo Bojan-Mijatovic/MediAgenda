@@ -5,5 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface StructureRepository extends JpaRepository<Structure, String> {
 
-    List<Structure> findTop10ByIdContainingIgnoreCaseOrNameContainingOrderByIdAsc(String id, String name);
+    List<Structure> findTop10ByIdContainingIgnoreCaseOrNameContainingIgnoreCaseOrderByIdAsc(String id, String name);
 }
