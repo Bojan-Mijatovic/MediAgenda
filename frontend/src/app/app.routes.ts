@@ -10,4 +10,8 @@ export const routes: Routes = [
     path: 'prenotazioni',
     loadComponent: () => import('./features/booking/booking-list.component').then((m) => m.BookingListComponent),
   },
+  {
+    path: 'pazienti',
+    loadComponent: () => import('./features/patients/patient-search.component').then((m) => m.PatientSearchComponent),
+  },
 ];
