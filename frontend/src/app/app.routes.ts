@@ -14,4 +14,12 @@ export const routes: Routes = [
     path: 'pazienti',
     loadComponent: () => import('./features/patients/patient-search.component').then((m) => m.PatientSearchComponent),
   },
+  {
+    path: 'pazienti/nuovo',
+    loadComponent: () => import('./features/patients/patient-form.component').then((m) => m.PatientFormComponent),
+  },
+  {
+    path: 'pazienti/:id',
+    loadComponent: () => import('./features/patients/patient-form.component').then((m) => m.PatientFormComponent),
+  },
 ];
