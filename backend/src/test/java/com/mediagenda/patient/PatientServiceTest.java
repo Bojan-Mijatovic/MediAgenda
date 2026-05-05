@@ -35,4 +35,14 @@ class PatientServiceTest {
                 .isInstanceOf(ConflictException.class)
                 .hasMessageContaining("already registered");
     }
+
+    @Test
+    void updatesContactsAndKeepsTheId() {
+        Patient p = service.create(request("NRIANB91H54F205U", "Neri"));
+        Patient updated = service.update(p.getId(), new PatientRequest("NRIANB91H54F205U", "Anna", "Neri Bassi",
+                LocalDate.of(1991, 6, 14), "F", "Lodi", "", "anna.neri@example.com"));
+        assertThat(updated.getId()).isEqualTo(p.getId());
+        assertThat(updated.getLastName()).isEqualTo("Neri Bassi");
+        assertThat(updated.getCity()).isEqualTo("Lodi");
+    }
 }

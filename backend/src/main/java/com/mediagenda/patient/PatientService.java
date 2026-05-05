@@ -31,6 +31,7 @@ public class PatientService {
     public Patient update(Long id, PatientRequest request) {
         Patient patient = get(id);
         patients.findByFiscalCodeIgnoreCase(request.fiscalCode())
+                .filter(other -> !other.getId().equals(id))
                 .ifPresent(other -> {
                     throw new ConflictException("fiscalCode: already registered for patient " + other.getId());
                 });
