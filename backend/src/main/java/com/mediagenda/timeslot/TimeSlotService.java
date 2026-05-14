@@ -12,7 +12,8 @@ public class TimeSlotService {
         this.timeSlots = timeSlots;
     }
 
+    /** All time slots of every requested structure, merged into one list. */
     public List<TimeSlot> search(TimeSlotSearchRequest request) {
-        return timeSlots.findByStructureIdOrderByIdAsc(request.structureId());
+        return timeSlots.findByStructureIdInOrderByIdAsc(request.structureIds());
     }
 }
