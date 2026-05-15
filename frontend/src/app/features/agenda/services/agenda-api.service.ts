@@ -12,8 +12,8 @@ export class AgendaApiService {
     return this.http.get<AgendaResource[]>(`${API}/resources`, { params: { structureIds: structureIds.join(',') } });
   }
 
-  /** StructuretimeSlot service. */
-  structureTimeSlots(structureId: string): Observable<TimeSlot[]> {
-    return this.http.post<TimeSlot[]>(`${API}/agenda/structure-timeslots`, { structureId });
+  /** StructuretimeSlot service (DEM-2: accepts several structures). */
+  structureTimeSlots(structureIds: string[]): Observable<TimeSlot[]> {
+    return this.http.post<TimeSlot[]>(`${API}/agenda/structure-timeslots`, { structureIds });
   }
 }
