@@ -8,21 +8,24 @@ import { AgendaApiService } from '../services/agenda-api.service';
 export class AgendaSearchStore {
   private readonly api = inject(AgendaApiService);
 
-  readonly selectedStructureId = signal<string | null>(null);
+  /** Structures used for the search (DEM-2: the time slot service accepts several). */
+  readonly selectedStructureIds = signal<string[]>([]);
   readonly resources = signal<AgendaResource[]>([]);
   readonly timeSlots = signal<TimeSlot[]>([]);
   readonly loading = signal(false);
 
   selectStructure(structure: Structure): void {
-    this.selectedStructureId.set(structure.id);
+    if (!this.selectedStructureIds().includes(structure.id)) {
+      this.selectedStructureIds.update((ids) => [...ids, structure.id]);
+    }
     this.load();
   }
 
   load(): void {
-    const id = this.selectedStructureId();
-    if (!id) return;
+    const ids = this.selectedStructureIds();
+    if (!ids.length) return;
     this.loading.set(true);
-    forkJoin({ resources: this.api.resources([id]), slots: this.api.structureTimeSlots(id) }).subscribe({
+    forkJoin({ resources: this.api.resources(ids), slots: this.api.structureTimeSlots(ids) }).subscribe({
       next: ({ resources, slots }) => {
         this.resources.set(resources);
         this.timeSlots.set(slots);
