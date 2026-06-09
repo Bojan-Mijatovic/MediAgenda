@@ -14,7 +14,7 @@ import { PageResponse, Patient, PatientApiService } from './patient-api.service'
         <h1 class="page-title">Pazienti</h1>
         <a class="btn-primary" routerLink="/pazienti/nuovo" id="new-patient">NUOVO PAZIENTE</a>
       </div>
-      <form class="row" (ngSubmit)="search(result()?.page ?? 0)">
+      <form class="row" (ngSubmit)="search(0)">
         <input type="search" name="q" placeholder="Cognome o codice fiscale" [(ngModel)]="query" />
         <button type="submit" class="btn-primary">RICERCA</button>
       </form>
