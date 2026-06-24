@@ -229,6 +229,7 @@ export class BookingFormComponent {
         next: (b) => {
           this.saving.set(false);
           this.created.set(b);
+          this.times.update((list) => list.filter((t) => t !== v.time));
           this.form.controls.time.setValue(null);
         },
         error: (e) => {
