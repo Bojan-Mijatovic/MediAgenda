@@ -206,6 +206,7 @@ export class BookingFormComponent {
   }
 
   onStructure(structure: Structure): void {
+    this.form.controls.resourceCode.setValue('');
     this.agenda.resources([structure.id]).subscribe((list) => this.resources.set(list));
   }
 
