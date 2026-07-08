@@ -12,7 +12,8 @@ public class AgendaResourceService {
         this.resources = resources;
     }
 
+    /** Active providers of the given structures (DEM-4: inactive ones must not be offered). */
     public List<AgendaResource> forStructures(List<String> structureIds) {
-        return resources.findByStructureIdInOrderByCodeAsc(structureIds);
+        return resources.findByStructureIdInAndActiveTrueOrderByCodeAsc(structureIds);
     }
 }
