@@ -117,7 +117,7 @@ export class TimeSlotFormComponent {
       endDate: ['', Validators.required],
       priority: ['P' as 'U' | 'B' | 'D' | 'P', Validators.required],
     },
-    { validators: [orderedRange('startTime', 'endTime'), orderedRange('startDate', 'endDate')] },
+    { validators: [orderedRange('startTime', 'endTime'), orderedRange('startDate', 'endDate', true)] },
   );
 
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
