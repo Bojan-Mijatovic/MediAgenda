@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,10 +22,10 @@ public class BookingController {
         this.service = service;
     }
 
-    /** GET /api/bookings: newest appointment first. */
+    /** GET /api/bookings?status=CONFERMATA: newest appointment first; all statuses without the parameter. */
     @GetMapping
-    public List<BookingView> list() {
-        return service.list();
+    public List<BookingView> list(@RequestParam(required = false) String status) {
+        return service.list(status);
     }
 
     @GetMapping("/{id}")
@@ -38,4 +39,9 @@ public class BookingController {
         return service.create(request);
     }
 
+    /** POST /api/bookings/{id}/cancel {reason}: CONFERMATA → ANNULLATA. */
+    @PostMapping("/{id}/cancel")
+    public BookingView cancel(@PathVariable String id, @Valid @RequestBody CancelRequest request) {
+        return service.cancel(id, request);
+    }
 }

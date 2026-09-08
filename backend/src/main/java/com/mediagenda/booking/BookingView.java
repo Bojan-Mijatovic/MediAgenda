@@ -16,4 +16,5 @@ public record BookingView(
         String structureId,
         String resourceCode,
         String prescriptionCode,
-        String notes) {}
+        String notes,
+        String cancelReason) {}

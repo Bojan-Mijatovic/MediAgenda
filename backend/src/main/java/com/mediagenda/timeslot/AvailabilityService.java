@@ -1,5 +1,6 @@
 package com.mediagenda.timeslot;
 
+import com.mediagenda.booking.Booking;
 import com.mediagenda.booking.BookingRepository;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -36,7 +37,7 @@ public class AvailabilityService {
         for (TimeSlot slot : slots) {
             for (LocalTime t = slot.getStartTime(); !t.plus(STEP).isAfter(slot.getEndTime()); t = t.plus(STEP)) {
                 LocalDateTime at = date.atTime(t);
-                if (!bookings.existsByTimeSlotIdAndAppointmentAt(slot.getId(), at)) {
+                if (!bookings.existsByTimeSlotIdAndAppointmentAtAndStatusNot(slot.getId(), at, Booking.CANCELLED)) {
                     free.add(AvailableTime.of(slot, at));
                 }
             }
