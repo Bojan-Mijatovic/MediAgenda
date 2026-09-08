@@ -62,4 +62,19 @@ class BookingServiceTest {
                 .isInstanceOf(ConflictException.class);
     }
 
+    @Test
+    void cancelsAConfirmedBookingOnlyOnce() {
+        BookingView b = service.create(request(nextTuesdayAt(15, 10)));
+        BookingView cancelled = service.cancel(b.id(), new CancelRequest("Richiesta del paziente"));
+        assertThat(cancelled.status()).isEqualTo(Booking.CANCELLED);
+        assertThat(cancelled.cancelReason()).isEqualTo("Richiesta del paziente");
+        assertThatThrownBy(() -> service.cancel(b.id(), new CancelRequest("again")))
+                .isInstanceOf(ConflictException.class);
+    }
+
+    @Test
+    void filtersTheListByStatus() {
+        assertThat(service.list(Booking.CANCELLED)).isNotEmpty().allMatch(v -> v.status().equals(Booking.CANCELLED));
+        assertThat(service.list(null)).hasSizeGreaterThan(service.list(Booking.CANCELLED).size());
+    }
 }

@@ -8,5 +8,5 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
 
     List<Booking> findAllByOrderByAppointmentAtDesc();
 
-    boolean existsByTimeSlotIdAndAppointmentAt(Long timeSlotId, LocalDateTime appointmentAt);
+    boolean existsByTimeSlotIdAndAppointmentAtAndStatusNot(Long timeSlotId, LocalDateTime appointmentAt, String status);
 }

@@ -9,13 +9,14 @@ import com.mediagenda.timeslot.TimeSlotRepository;
 import com.mediagenda.timeslot.Weekdays;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Bookings: list (with patient and agenda) and create on a free time of a slot. */
+/** Bookings: list (with patient and agenda), create on a free time of a slot, cancel. */
 @Service
 public class BookingService {
 
@@ -23,7 +24,7 @@ public class BookingService {
             SELECT b.id, b.appointment_at, b.status, b.priority, b.patient_id,
                    p.last_name || ' ' || p.first_name AS patient_name, p.fiscal_code,
                    b.time_slot_id, t.agenda_name, t.structure_id, t.resource_code,
-                   b.prescription_code, b.notes
+                   b.prescription_code, b.notes, b.cancel_reason
             FROM bookings b
             JOIN patients p ON p.id = b.patient_id
             JOIN time_slots t ON t.id = b.time_slot_id
@@ -42,7 +43,8 @@ public class BookingService {
             rs.getString("structure_id"),
             rs.getString("resource_code"),
             rs.getString("prescription_code"),
-            rs.getString("notes"));
+            rs.getString("notes"),
+            rs.getString("cancel_reason"));
 
     private final BookingRepository bookings;
     private final TimeSlotRepository timeSlots;
@@ -56,9 +58,15 @@ public class BookingService {
         this.jdbc = jdbc;
     }
 
-    /** All bookings, newest appointment first. */
-    public List<BookingView> list() {
-        return jdbc.query(SELECT_VIEW + "ORDER BY b.appointment_at DESC", VIEW);
+    /** All bookings, newest appointment first; only those with the given status when it is set. */
+    public List<BookingView> list(String status) {
+        List<Object> args = new ArrayList<>();
+        String where = "";
+        if (status != null && !status.isBlank()) {
+            where = "WHERE b.status = ? ";
+            args.add(status);
+        }
+        return jdbc.query(SELECT_VIEW + where + "ORDER BY b.appointment_at DESC", VIEW, args.toArray());
     }
 
     public BookingView get(String id) {
@@ -83,7 +91,7 @@ public class BookingService {
         if (time.isBefore(slot.getStartTime()) || !time.isBefore(slot.getEndTime())) {
             throw new BadRequestException("appointmentAt: outside " + slot.getStartTime() + "-" + slot.getEndTime());
         }
-        if (bookings.existsByTimeSlotIdAndAppointmentAt(slot.getId(), r.appointmentAt())) {
+        if (bookings.existsByTimeSlotIdAndAppointmentAtAndStatusNot(slot.getId(), r.appointmentAt(), Booking.CANCELLED)) {
             throw new ConflictException("appointmentAt: " + r.appointmentAt() + " is already booked");
         }
         Long next = jdbc.queryForObject("SELECT NEXT VALUE FOR booking_seq", Long.class);
@@ -92,4 +100,11 @@ public class BookingService {
         return get(id);
     }
 
+    @Transactional
+    public BookingView cancel(String id, CancelRequest r) {
+        Booking booking = bookings.findById(id).orElseThrow(() -> new NotFoundException("Booking", id));
+        booking.cancel(r.reason().trim());
+        bookings.flush();
+        return get(id);
+    }
 }

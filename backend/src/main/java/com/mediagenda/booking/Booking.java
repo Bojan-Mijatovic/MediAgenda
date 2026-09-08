@@ -1,5 +1,6 @@
 package com.mediagenda.booking;
 
+import com.mediagenda.common.ConflictException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 public class Booking {
 
     public static final String CONFIRMED = "CONFERMATA";
+    public static final String CANCELLED = "ANNULLATA";
     public static final String COMPLETED = "COMPLETATA";
 
     @Id
@@ -31,6 +33,10 @@ public class Booking {
     private String notes;
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+    @Column(name = "cancel_reason")
+    private String cancelReason;
+    @Column(name = "cancelled_at")
+    private LocalDateTime cancelledAt;
 
     protected Booking() {}
 
@@ -48,6 +54,15 @@ public class Booking {
         return b;
     }
 
+    /** Cancels a confirmed booking (DEM-17); the time becomes free again. */
+    void cancel(String reason) {
+        if (!CONFIRMED.equals(status)) {
+            throw new ConflictException("status: only a " + CONFIRMED + " booking can be cancelled (" + id + " is " + status + ")");
+        }
+        this.status = CANCELLED;
+        this.cancelReason = reason;
+        this.cancelledAt = LocalDateTime.now();
+    }
 
     public String getId() { return id; }
     public Long getPatientId() { return patientId; }
@@ -58,4 +73,6 @@ public class Booking {
     public String getPrescriptionCode() { return prescriptionCode; }
     public String getNotes() { return notes; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public String getCancelReason() { return cancelReason; }
+    public LocalDateTime getCancelledAt() { return cancelledAt; }
 }
