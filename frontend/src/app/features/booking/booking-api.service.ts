@@ -3,12 +3,13 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API } from '../../core/http/api';
 
+export type BookingStatus = 'CONFERMATA' | 'ANNULLATA' | 'COMPLETATA';
 export type Priority = 'U' | 'B' | 'D' | 'P';
 
 export interface Booking {
   id: string;
   appointmentAt: string;
-  status: string;
+  status: BookingStatus;
   priority: Priority | null;
   patientId: number;
   patientName: string;
@@ -19,6 +20,7 @@ export interface Booking {
   resourceCode: string;
   prescriptionCode: string | null;
   notes: string | null;
+  cancelReason: string | null;
 }
 
 /** Body of POST /api/bookings. */
@@ -52,12 +54,18 @@ export const PRIORITIES: { code: Priority; label: string }[] = [
 export class BookingApiService {
   private readonly http = inject(HttpClient);
 
-  list(): Observable<Booking[]> {
-    return this.http.get<Booking[]>(`${API}/bookings`);
+  /** All bookings, or only those with the given status. */
+  list(status = ''): Observable<Booking[]> {
+    return this.http.get<Booking[]>(`${API}/bookings`, { params: status ? { status } : {} });
   }
 
   create(booking: BookingRequest): Observable<Booking> {
     return this.http.post<Booking>(`${API}/bookings`, booking);
+  }
+
+  /** DEM-17: CONFERMATA → ANNULLATA. */
+  cancel(id: string, reason: string): Observable<Booking> {
+    return this.http.post<Booking>(`${API}/bookings/${id}/cancel`, { reason });
   }
 
   availability(resourceCode: string, date: string): Observable<AvailableTime[]> {
