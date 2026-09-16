@@ -68,6 +68,8 @@ class BookingServiceTest {
         BookingView cancelled = service.cancel(b.id(), new CancelRequest("Richiesta del paziente"));
         assertThat(cancelled.status()).isEqualTo(Booking.CANCELLED);
         assertThat(cancelled.cancelReason()).isEqualTo("Richiesta del paziente");
+        assertThatThrownBy(() -> service.cancel(b.id(), new CancelRequest("again")))
+                .isInstanceOf(ConflictException.class);
     }
 
     @Test

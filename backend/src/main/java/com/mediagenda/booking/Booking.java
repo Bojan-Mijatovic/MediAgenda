@@ -56,6 +56,9 @@ public class Booking {
 
     /** Cancels a confirmed booking (DEM-17); the time becomes free again. */
     void cancel(String reason) {
+        if (!CONFIRMED.equals(status)) {
+            throw new ConflictException("status: only a " + CONFIRMED + " booking can be cancelled (" + id + " is " + status + ")");
+        }
         this.status = CANCELLED;
         this.cancelReason = reason;
         this.cancelledAt = LocalDateTime.now();
