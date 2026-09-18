@@ -49,7 +49,7 @@ export class BookingCancelDialogComponent {
 
   valid(): boolean {
     const { reason, note } = this.form.getRawValue();
-    return !!reason;
+    return !!reason && (reason !== 'Altro' || note.trim().length > 0);
   }
 
   submit(): void {
