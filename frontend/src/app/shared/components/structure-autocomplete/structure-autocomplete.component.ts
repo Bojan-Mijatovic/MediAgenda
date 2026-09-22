@@ -54,4 +54,12 @@ export class StructureAutocompleteComponent {
     this.suggestions = [];
     this.structureSelected.emit(structure);
   }
+
+  /** Empties the field. Used by the footer PULISCI button (DEM-5). */
+  clear(): void {
+    this.text = '';
+    this.selected = null;
+    this.suggestions = [];
+    this.query$.next('');
+  }
 }
