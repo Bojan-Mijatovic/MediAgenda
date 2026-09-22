@@ -35,7 +35,9 @@ export class AgendaSearchStore {
     });
   }
 
+  /** PULISCI: clears the results and the structure selection (DEM-5). */
   reset(): void {
+    this.selectedStructureIds.set([]);
     this.resources.set([]);
     this.timeSlots.set([]);
   }
