@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LABELS } from '../../../core/i18n/labels';
 import { FooterActionsComponent } from '../../../shared/components/footer-actions/footer-actions.component';
@@ -23,12 +23,16 @@ export class SearchMaskComponent {
   readonly labels = LABELS;
   searchBy: SearchBy = 'struttura';
 
+  @ViewChild(StructureAutocompleteComponent) structureField?: StructureAutocompleteComponent;
+
   onStructureSelected(structure: Structure): void {
     this.store.selectStructure(structure);
   }
 
+  /** Footer PULISCI (DEM-5): reset the store and empty the Struttura field. */
   onClean(): void {
     this.store.reset();
+    this.structureField?.clear();
   }
 
   onSearch(): void {
