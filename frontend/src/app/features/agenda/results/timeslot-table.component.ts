@@ -2,6 +2,8 @@ import { DatePipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { TimeSlot } from '../../../shared/models/agenda.models';
 
+const WEEK_ORDER = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
+
 /** Daily detail of the time slots ("fasce orarie"). */
 @Component({
   selector: 'app-timeslot-table',
@@ -21,7 +23,7 @@ import { TimeSlot } from '../../../shared/models/agenda.models';
         @if (loading) {
           <tr><td colspan="13" class="muted">Caricamento…</td></tr>
         } @else {
-          @for (s of slots; track s.id) {
+          @for (s of sorted; track s.id) {
             <tr>
               <td><input type="checkbox" [attr.aria-label]="s.slotCode" /></td>
               <td>{{ s.agendaName }}</td><td>{{ s.id }}</td><td>{{ s.slotCode }}</td>
@@ -42,4 +44,11 @@ import { TimeSlot } from '../../../shared/models/agenda.models';
 export class TimeSlotTableComponent {
   @Input() slots: TimeSlot[] = [];
   @Input() loading = false;
+
+  /** DEM-6: ordered by weekday, then start time. */
+  get sorted(): TimeSlot[] {
+    return [...this.slots].sort(
+      (a, b) => WEEK_ORDER.indexOf(a.weekday) - WEEK_ORDER.indexOf(b.weekday) || a.startTime.localeCompare(b.startTime),
+    );
+  }
 }
