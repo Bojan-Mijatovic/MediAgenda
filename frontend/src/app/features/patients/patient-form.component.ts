@@ -3,7 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { apiErrors } from '../../core/http/api-errors';
-import { fiscalCodeValidator, notInFuture, todayIso } from '../../shared/validators/form-validators';
+import { isoToItalian, italianPastDate, parseItalianDate, toIsoDate } from '../../shared/utils/dates';
+import { fiscalCodeValidator } from '../../shared/validators/form-validators';
 import { Patient, PatientApiService, PatientRequest } from './patient-api.service';
 
 /** "Anagrafica paziente": new patient (/pazienti/nuovo) or edit (/pazienti/:id). */
@@ -53,9 +54,9 @@ import { Patient, PatientApiService, PatientRequest } from './patient-api.servic
           </div>
           <div class="form-field">
             <label class="required" for="birth-date">Data di nascita</label>
-            <input id="birth-date" type="date" formControlName="birthDate" [max]="today" />
+            <input id="birth-date" type="text" formControlName="birthDate" placeholder="gg/mm/aaaa" maxlength="10" />
             @if (form.controls.birthDate.touched && form.controls.birthDate.errors; as e) {
-              <span class="error">{{ e['future'] ? 'La data non può essere futura.' : 'Campo obbligatorio.' }}</span>
+              <span class="error">{{ e['future'] ? 'La data non può essere futura.' : 'Inserire una data nel formato gg/mm/aaaa.' }}</span>
             }
           </div>
           <div class="form-field">
@@ -87,7 +88,6 @@ export class PatientFormComponent {
   private readonly api = inject(PatientApiService);
   private readonly fb = inject(FormBuilder).nonNullable;
 
-  readonly today = todayIso();
   readonly patientId = Number(inject(ActivatedRoute).snapshot.paramMap.get('id')) || null;
   readonly saving = signal(false);
   readonly saved = signal<Patient | null>(null);
@@ -98,7 +98,7 @@ export class PatientFormComponent {
     lastName: ['', [Validators.required, Validators.maxLength(60)]],
     firstName: ['', [Validators.required, Validators.maxLength(60)]],
     sex: ['' as '' | 'M' | 'F', Validators.required],
-    birthDate: ['', [Validators.required, notInFuture]],
+    birthDate: ['', [Validators.required, italianPastDate]],
     city: [''],
     phone: ['', Validators.pattern(/^\+?[0-9 ]{6,20}$/)],
     email: ['', Validators.email],
@@ -111,7 +111,7 @@ export class PatientFormComponent {
     });
     if (this.patientId) {
       this.api.get(this.patientId).subscribe({
-        next: (p) => this.form.patchValue({ ...p, city: p.city ?? '', phone: p.phone ?? '', email: p.email ?? '' }),
+        next: (p) => this.form.patchValue({ ...p, birthDate: isoToItalian(p.birthDate), city: p.city ?? '', phone: p.phone ?? '', email: p.email ?? '' }),
         error: (e) => this.errors.set(apiErrors(e)),
       });
     }
@@ -127,7 +127,7 @@ export class PatientFormComponent {
       lastName: v.lastName.trim(),
       firstName: v.firstName.trim(),
       sex: v.sex as 'M' | 'F',
-      birthDate: v.birthDate,
+      birthDate: toIsoDate(parseItalianDate(v.birthDate)!),
       city: v.city.trim() || null,
       phone: v.phone.trim() || null,
       email: v.email.trim() || null,
