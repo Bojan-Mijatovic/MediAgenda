@@ -30,4 +30,8 @@ export const routes: Routes = [
     path: 'fasce-orarie',
     loadComponent: () => import('./features/timeslots/timeslot-form.component').then((m) => m.TimeSlotFormComponent),
   },
+  {
+    path: 'report',
+    loadComponent: () => import('./features/reports/reports.component').then((m) => m.ReportsComponent),
+  },
 ];
