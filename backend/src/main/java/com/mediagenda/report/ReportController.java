@@ -24,6 +24,7 @@ public class ReportController {
         return jdbc.query("""
                 SELECT FORMATDATETIME(b.appointment_at, 'yyyy-MM') AS month, t.structure_id, COUNT(*) AS bookings
                 FROM bookings b JOIN time_slots t ON t.id = b.time_slot_id
+                WHERE b.status <> 'ANNULLATA'
                 GROUP BY month, t.structure_id
                 ORDER BY month, t.structure_id
                 """,
