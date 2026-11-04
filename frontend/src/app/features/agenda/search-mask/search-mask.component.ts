@@ -29,6 +29,10 @@ export class SearchMaskComponent {
     this.store.selectStructure(structure);
   }
 
+  onStructureCleared(structure: Structure): void {
+    this.store.deselectStructure(structure);
+  }
+
   /** Footer PULISCI (DEM-5): reset the store and empty the Struttura field. */
   onClean(): void {
     this.store.reset();

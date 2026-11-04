@@ -21,6 +21,17 @@ export class AgendaSearchStore {
     this.load();
   }
 
+  /** The operator edited the Struttura field away from a picked structure (DEM-10): stop using it. */
+  deselectStructure(structure: Structure): void {
+    this.selectedStructureIds.update((ids) => ids.filter((id) => id !== structure.id));
+    if (this.selectedStructureIds().length) {
+      this.load();
+    } else {
+      this.resources.set([]);
+      this.timeSlots.set([]);
+    }
+  }
+
   load(): void {
     const ids = this.selectedStructureIds();
     if (!ids.length) return;
