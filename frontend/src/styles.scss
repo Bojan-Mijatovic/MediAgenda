@@ -1,5 +1,6 @@
 :root {
   --bg: #f4f6f8;
+  --agenda-bg: #fff8e1; /* DEM-13: Agenda page only */
   --surface: #ffffff;
   --text: #1d2733;
   --muted: #66727f;
@@ -16,6 +17,8 @@
 * { box-sizing: border-box; }
 
 body { margin: 0; background: var(--bg); font-size: 14px; line-height: 1.45; }
+/* DEM-13: class set on <body> by SearchMaskComponent while /agenda is shown. */
+body.agenda-page { background: var(--agenda-bg); }
 
 .card {
   background: var(--surface);
