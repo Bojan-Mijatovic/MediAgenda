@@ -29,6 +29,11 @@ export class SearchMaskComponent {
     this.store.selectStructure(structure);
   }
 
+  /** Struttura emptied or edited by hand (DEM-9): same store reset as PULISCI, the field already shows the new text. */
+  onStructureCleared(): void {
+    this.store.reset();
+  }
+
   /** Footer PULISCI (DEM-5): reset the store and empty the Struttura field. */
   onClean(): void {
     this.store.reset();
