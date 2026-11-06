@@ -15,7 +15,9 @@ export function parseItalianDate(text: string): Date | null {
 
 /** Date → "1985-03-07", the format of the API. */
 export function toIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
+  // DEM-36: use the local day, not toISOString() (UTC), which moved dates back one day in Italy.
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 /** "1985-03-07" (API) → "07/03/1985". */
