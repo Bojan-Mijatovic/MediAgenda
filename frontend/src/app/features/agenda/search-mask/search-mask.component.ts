@@ -1,4 +1,5 @@
-import { Component, ViewChild, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LABELS } from '../../../core/i18n/labels';
 import { FooterActionsComponent } from '../../../shared/components/footer-actions/footer-actions.component';
@@ -18,12 +19,22 @@ type SearchBy = 'struttura' | 'agenda' | 'erogatore';
   providers: [AgendaSearchStore],
   templateUrl: './search-mask.component.html',
 })
-export class SearchMaskComponent {
+export class SearchMaskComponent implements OnInit, OnDestroy {
+  private readonly document = inject(DOCUMENT);
   readonly store = inject(AgendaSearchStore);
   readonly labels = LABELS;
   searchBy: SearchBy = 'struttura';
 
   @ViewChild(StructureAutocompleteComponent) structureField?: StructureAutocompleteComponent;
+
+  /** DEM-31: page-specific body background, only while /agenda is shown. */
+  ngOnInit(): void {
+    this.document.body.classList.add('page-agenda');
+  }
+
+  ngOnDestroy(): void {
+    this.document.body.classList.remove('page-agenda');
+  }
 
   onStructureSelected(structure: Structure): void {
     this.store.selectStructure(structure);

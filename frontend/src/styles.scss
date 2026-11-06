@@ -9,6 +9,7 @@
   --primary-soft: #e3f2f1;
   --danger: #b42318;
   --danger-soft: #fdecea;
+  --agenda-bg: #d32f2f;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
 }
@@ -16,6 +17,8 @@
 * { box-sizing: border-box; }
 
 body { margin: 0; background: var(--bg); font-size: 14px; line-height: 1.45; }
+/* DEM-31: red background on the Agenda page only (class set by SearchMaskComponent). */
+body.page-agenda { background: var(--agenda-bg); }
 
 .card {
   background: var(--surface);
