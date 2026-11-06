@@ -1,6 +1,7 @@
 :root {
   --bg: #f4f6f8;
   --patients-bg: #5a0f14;
+  --agenda-bg: #0d2c54;
   --surface: #ffffff;
   --text: #1d2733;
   --muted: #66727f;
@@ -19,6 +20,8 @@
 body { margin: 0; background: var(--bg); font-size: 14px; line-height: 1.45; }
 /* DEM-32/DEM-33: dark red background on the Pazienti page only (class toggled by PatientSearchComponent). */
 body.page-pazienti { background: var(--patients-bg); }
+/* DEM-39: blue background on the Agenda page only (class toggled by SearchMaskComponent). */
+body.page-agenda { background: var(--agenda-bg); }
 
 .card {
   background: var(--surface);
