@@ -7,9 +7,12 @@ The root of the Angular frontend source. It holds the app bootstrap, the `app/` 
 - `frontend/src/app/app.routes.ts`: the route table (`/agenda`, `/pazienti`, ...).
 - `frontend/src/app/app.component.ts`: the application shell that every route renders inside.
 
-**People who know it**: Marta Ricci (frontend skeleton, 4f35e97), Sara Colombo (shared form styles, c70cf29; DEM-14), Ticket Intelligence Agent (`--patients-bg` token, DEM-32 d9aebf4 and DEM-33 65d2f2a)
+**People who know it**: Marta Ricci (frontend skeleton, 4f35e97), Sara Colombo (shared form styles, c70cf29; DEM-14), Ticket Intelligence Agent (`--patients-bg` token, DEM-32 d9aebf4 and DEM-33 65d2f2a; `--bookings-bg` token, DEM-40 f86041e)
 
 ## Known issues
+
+### DEM-40: Prenotazioni page had no dark red background
+- Fixed in commit f86041e (PR #24, merged as f898df2), which added the `--bookings-bg: #5a0f14` token and the `body.page-prenotazioni` rule to `styles.scss`. `BookingListComponent` toggles the body class. The full entry is in [frontend/src/app/features/booking](frontend-src-app-features-booking.md#dem-40-prenotazioni-page-had-no-dark-red-background).
 
 ### DEM-33: Pazienti background had to change from dark blue to dark red
 - **Resolved**: 2026-11-06 by Bojan Mijatović (ticket closed as Done; PR https://github.com/Bojan-Mijatovic/MediAgenda/pull/17 merged into `main` as squash commit bc4c699, per the ticket comment of 2026-11-06). The fix commits were written by the Ticket Intelligence Agent.
