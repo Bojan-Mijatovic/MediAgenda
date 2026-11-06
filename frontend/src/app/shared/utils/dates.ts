@@ -15,7 +15,8 @@ export function parseItalianDate(text: string): Date | null {
 
 /** Date → "1985-03-07", the format of the API. */
 export function toIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
+  // add half a day so the UTC conversion lands on the same calendar day
+  return new Date(date.getTime() + 12 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
 /** "1985-03-07" (API) → "07/03/1985". */

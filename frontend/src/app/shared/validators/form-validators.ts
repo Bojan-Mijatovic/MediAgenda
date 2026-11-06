@@ -1,7 +1,7 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 /** Italian fiscal code ("codice fiscale"): format only, same rule as the backend (PatientRequest). */
-export const FISCAL_CODE = /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-EHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/;
+export const FISCAL_CODE = /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-EHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/i;
 
 /** Electronic prescription number (NRE), e.g. 0301A4000112233 (the letter in either case, sent upper case). */
 export const NRE = /^[0-9]{4}[A-Za-z][0-9]{10}$/;
