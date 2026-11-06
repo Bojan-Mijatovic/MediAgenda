@@ -8,9 +8,12 @@ Playwright browser tests for the frontend, run against a mocked backend API (`su
 - `e2e/support/evidence.ts`: captures before and after evidence (screenshot, API calls).
 - `e2e/tests/*.smoke.spec.ts`: smoke tests per feature. `e2e/tests/DEM-*.spec.ts`: ticket regression tests.
 
-**People who know it**: Bojan Mijatović (Playwright setup, 48a741e), Ticket Intelligence Agent (DEM-32 regression test, c8ed648)
+**People who know it**: Bojan Mijatović (Playwright setup, 48a741e), Ticket Intelligence Agent (DEM-32 regression test, c8ed648; DEM-33 regression test, 733d3a7)
 
 ## Known issues
 
+### DEM-33: Pazienti background had to change from dark blue to dark red
+- New regression test `e2e/tests/DEM-33.spec.ts` (commit 733d3a7) checks for a dark red body background on `/pazienti` and for its removal after navigating to Agenda. `e2e/tests/DEM-32.spec.ts` was updated in commit 65d2f2a to expect dark red instead of dark blue, because DEM-33 replaced DEM-32's colour. The full entry is in [frontend/src](frontend-src.md#dem-33-pazienti-background-had-to-change-from-dark-blue-to-dark-red).
+
 ### DEM-32: Pazienti page had no dark blue background
-- Regression test `e2e/tests/DEM-32.spec.ts` (commit c8ed648) checks for a dark blue body background on `/pazienti` and for its removal after navigating to Agenda. The full entry is in [frontend/src/app/features/patients](frontend-src-app-features-patients.md#dem-32-pazienti-page-had-no-dark-blue-background).
+- Regression test `e2e/tests/DEM-32.spec.ts` (commit c8ed648) originally checked for a dark blue body background (since DEM-33 it expects dark red) on `/pazienti` and for its removal after navigating to Agenda. The full entry is in [frontend/src/app/features/patients](frontend-src-app-features-patients.md#dem-32-pazienti-page-had-no-dark-blue-background).
