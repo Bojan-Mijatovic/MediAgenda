@@ -1,5 +1,5 @@
-import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { DatePipe, DOCUMENT } from '@angular/common';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PageResponse, Patient, PatientApiService } from './patient-api.service';
@@ -45,13 +45,22 @@ import { PageResponse, Patient, PatientApiService } from './patient-api.service'
     a.btn-primary, a.btn-text { text-decoration: none; display: inline-block; }
   `,
 })
-export class PatientSearchComponent {
+export class PatientSearchComponent implements OnInit, OnDestroy {
   private readonly api = inject(PatientApiService);
+  private readonly document = inject(DOCUMENT);
   query = '';
   readonly result = signal<PageResponse<Patient> | null>(null);
 
   constructor() {
     this.search(0);
+  }
+
+  ngOnInit(): void {
+    this.document.body.classList.add('page-pazienti');
+  }
+
+  ngOnDestroy(): void {
+    this.document.body.classList.remove('page-pazienti');
   }
 
   search(page: number): void {
