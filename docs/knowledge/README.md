@@ -1,0 +1,17 @@
+# Knowledge base
+
+Resolved tickets for this project, recorded by component: what users saw, the root cause, the fix and how to verify it. There is one file per component. Read the component's file before working on a ticket that touches it, because the same problem may have happened before.
+
+## Components
+
+| Component | Description |
+|---|---|
+| [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | Pazienti pages: patient search, patient form, `/api/patients` client |
+| [frontend/src](frontend-src.md) | Angular source root: global styles and design tokens, routes, app shell |
+| [e2e](e2e.md) | Playwright browser tests with a mocked backend API |
+
+## Documented tickets
+
+| Ticket | Title | Component | Date |
+|---|---|---|---|
+| DEM-32 | Pazienti page had no dark blue background | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-06 |
