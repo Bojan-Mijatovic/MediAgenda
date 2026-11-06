@@ -1,5 +1,6 @@
 :root {
   --bg: #f4f6f8;
+  --patients-bg: #0d2c54;
   --surface: #ffffff;
   --text: #1d2733;
   --muted: #66727f;
@@ -16,6 +17,8 @@
 * { box-sizing: border-box; }
 
 body { margin: 0; background: var(--bg); font-size: 14px; line-height: 1.45; }
+/* DEM-32: dark blue background on the Pazienti page only (class toggled by PatientSearchComponent). */
+body.page-pazienti { background: var(--patients-bg); }
 
 .card {
   background: var(--surface);
