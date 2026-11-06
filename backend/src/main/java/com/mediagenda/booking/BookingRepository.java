@@ -13,7 +13,11 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
 
     boolean existsByTimeSlotIdAndAppointmentAtAndStatusNot(Long timeSlotId, LocalDateTime appointmentAt, String status);
 
-    /** Appointment times already taken in the given time slots, between from (inclusive) and to (exclusive). */
-    @Query("select b.appointmentAt from Booking b where b.timeSlotId in :slotIds and b.appointmentAt >= :from and b.appointmentAt < :to")
+    /**
+     * Appointment times already taken in the given time slots, between from (inclusive) and to (exclusive).
+     * Cancelled (ANNULLATA) bookings do not take a time, so it can be offered again (DEM-38).
+     */
+    @Query("select b.appointmentAt from Booking b where b.timeSlotId in :slotIds and b.appointmentAt >= :from and b.appointmentAt < :to"
+            + " and b.status <> '" + Booking.CANCELLED + "'")
     List<LocalDateTime> findBookedTimes(@Param("slotIds") Collection<Long> slotIds, @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
 }
