@@ -1,5 +1,5 @@
-import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { DatePipe, DOCUMENT } from '@angular/common';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { apiErrors } from '../../core/http/api-errors';
@@ -59,8 +59,9 @@ import { Booking, BookingApiService } from './booking-api.service';
   `,
   styles: `a.btn-primary { text-decoration: none; display: inline-block; }`,
 })
-export class BookingListComponent {
+export class BookingListComponent implements OnInit, OnDestroy {
   private readonly api = inject(BookingApiService);
+  private readonly document = inject(DOCUMENT);
 
   status = '';
   readonly bookings = signal<Booking[]>([]);
@@ -70,6 +71,15 @@ export class BookingListComponent {
 
   constructor() {
     this.load();
+  }
+
+  /** DEM-40: dark red page background while the list is shown (see body.page-prenotazioni in styles.scss). */
+  ngOnInit(): void {
+    this.document.body.classList.add('page-prenotazioni');
+  }
+
+  ngOnDestroy(): void {
+    this.document.body.classList.remove('page-prenotazioni');
   }
 
   load(): void {
