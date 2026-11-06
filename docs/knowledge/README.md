@@ -6,6 +6,7 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 
 | Component | Description |
 |---|---|
+| [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md) | Agenda page (`/agenda`): search mask, resources and time slot results, agenda API client |
 | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | Pazienti pages: patient search, patient form, `/api/patients` client |
 | [frontend/src](frontend-src.md) | Angular source root: global styles and design tokens, routes, app shell |
 | [e2e](e2e.md) | Playwright browser tests with a mocked backend API |
@@ -14,5 +15,6 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-39 | Agenda page had no blue background | [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md) | 2026-11-06 |
 | DEM-33 | Pazienti background had to change from dark blue to dark red | [frontend/src](frontend-src.md) | 2026-11-06 |
 | DEM-32 | Pazienti page had no dark blue background | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-06 |

@@ -7,9 +7,12 @@ The root of the Angular frontend source. It holds the app bootstrap, the `app/` 
 - `frontend/src/app/app.routes.ts`: the route table (`/agenda`, `/pazienti`, ...).
 - `frontend/src/app/app.component.ts`: the application shell that every route renders inside.
 
-**People who know it**: Marta Ricci (frontend skeleton, 4f35e97), Sara Colombo (shared form styles, c70cf29; DEM-14), Ticket Intelligence Agent (`--patients-bg` token, DEM-32 d9aebf4 and DEM-33 65d2f2a)
+**People who know it**: Marta Ricci (frontend skeleton, 4f35e97), Sara Colombo (shared form styles, c70cf29; DEM-14), Ticket Intelligence Agent (`--patients-bg` token, DEM-32 d9aebf4 and DEM-33 65d2f2a; `--agenda-bg` token, DEM-39 93cdfd6)
 
 ## Known issues
+
+### DEM-39: Agenda page had no blue background
+- Fixed in commit 93cdfd6 (merged in d794bc8), which added the `--agenda-bg` token (`#0d2c54`, a placeholder dark blue) and the `body.page-agenda` rule to `styles.scss`, following the DEM-32 pattern. The full entry is in [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md#dem-39-agenda-page-had-no-blue-background).
 
 ### DEM-33: Pazienti background had to change from dark blue to dark red
 - **Resolved**: 2026-11-06 by Bojan Mijatović (ticket closed as Done; PR https://github.com/Bojan-Mijatovic/MediAgenda/pull/17 merged into `main` as squash commit bc4c699, per the ticket comment of 2026-11-06). The fix commits were written by the Ticket Intelligence Agent.
