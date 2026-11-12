@@ -1,14 +1,23 @@
-# frontend/src/app/features/booking
+# Prenotazioni
+
+**Code**: `frontend/src/app/features/booking/`, `backend/src/main/java/com/mediagenda/booking/`, `backend/src/main/java/com/mediagenda/timeslot/Availab`
+
+The backend for bookings ("prenotazioni") behind the Prenotazioni pages. `BookingController` serves `/api/bookings`: listing bookings (optionally filtered by status), creating a booking on a free time of a time slot, and `POST /api/bookings/{id}/cancel` with a reason, which moves a booking from `CONFERMATA` to `ANNULLATA` and frees the time again. `BookingService` holds the rules (a time that is already booked is rejected with `ConflictException`, which `common/GlobalExceptionHandler` turns into HTTP 409), and the `Booking` entity holds the status, the cancel reason and the cancel time.
 
 The Prenotazioni pages. `/prenotazioni` lists bookings with a status filter and the "Annulla prenotazione" dialog. `/prenotazioni/nuova` is the "Nuova prenotazione" form: the operator picks a patient, a Struttura, an Erogatore and a day, chooses one of the free times loaded from the backend availability API, adds the prescription data and confirms with CONFERMA PRENOTAZIONE. `BookingApiService` is the HTTP client for bookings and free times.
 
 **Key files**:
+- `backend/src/main/java/com/mediagenda/booking/BookingController.java`: the REST endpoints under `/api/bookings`, including `POST /{id}/cancel`.
+- `backend/src/main/java/com/mediagenda/booking/BookingService.java`: list, create (booking id `PR-<year>-<nnnnn>`, duplicate-time check) and cancel.
+- `backend/src/main/java/com/mediagenda/booking/Booking.java`: the JPA entity, the statuses `CONFERMATA` / `ANNULLATA` / `COMPLETATA` and the `cancel(reason)` state change.
+- `backend/src/main/java/com/mediagenda/booking/BookingRepository.java`, `BookingRequest.java`, `CancelRequest.java`, `BookingView.java`: repository, request bodies and the view returned to the frontend.
+- `backend/src/test/java/com/mediagenda/booking/BookingServiceTest.java`: service tests for create, cancel and list filtering.
 - `frontend/src/app/features/booking/booking-form.component.ts`: the "Nuova prenotazione" form. It loads free times when the Erogatore or day changes, and `confirm()` creates the booking and handles a 409 ("L'orario scelto è appena stato prenotato").
 - `frontend/src/app/features/booking/booking-api.service.ts`: client for bookings and free times (`AvailableTime`, `Booking`, priorities).
 - `frontend/src/app/features/booking/booking-list.component.ts`: the `/prenotazioni` bookings list and status filter.
 - `frontend/src/app/features/booking/booking-cancel-dialog.component.ts`: the "Annulla prenotazione" dialog, which asks for a reason.
 
-**People who know it**: Marta Ricci (bookings list 51429de; DEM-15 5ceba99, DEM-24 00f1682, DEM-25 a8939f4, DEM-17 b577035, DEM-28 546652e)
+**People who know it**: Luca Bianchi (commits 279732a, 828d123, 2af6918, 379e9f7, 73c40e7; DEM-15, DEM-17, DEM-19, DEM-27), Marta Ricci (bookings list 51429de; DEM-15 5ceba99, DEM-24 00f1682, DEM-25 a8939f4, DEM-17 b577035, DEM-28 546652e)
 
 ## Known issues
 
@@ -21,7 +30,18 @@ The Prenotazioni pages. `/prenotazioni` lists bookings with a status filter and 
 - **Fix**: Commit 546652e changes `valid()` to `!!reason && (reason !== 'Altro' || note.trim().length > 0)`, so CONFERMA ANNULLAMENTO stays disabled (and `submit()` returns early) until "Specificare" has non-blank text when the Motivo is "Altro". File: `frontend/src/app/features/booking/booking-cancel-dialog.component.ts`. Only the frontend changed.
 - **How to verify**: Open `/prenotazioni`, click Annulla on a CONFERMATA booking, choose Motivo "Altro": CONFERMA ANNULLAMENTO is disabled while "Specificare" is empty or contains only spaces, and becomes enabled once text is typed. The other reasons still enable the button without a note.
 - **Prevent recurrence**: None is mentioned in the ticket or the commit. **Assumed**: the backend does not enforce the rule. `CancelRequest` only requires a non-blank `reason` (`@NotBlank`, max 200), and `BookingService.cancel` trims it, so a direct call to `POST /api/bookings/{id}/cancel` with `"Altro: "` is still accepted (stored as `Altro:`). A backend check and a browser test for the dialog would close this gap.
-- **Related**: DEM-17 (cancel a booking with a reason, which specifies the note for "Altro"; linked as "relates to"). DEM-27 is another cancel bug, fixed in the backend: [backend/src/main/java/com/mediagenda/booking](backend-src-main-java-com-mediagenda-booking.md#dem-27-a-cancelled-booking-can-be-cancelled-again).
+- **Related**: DEM-17 (cancel a booking with a reason, which specifies the note for "Altro"; linked as "relates to"). DEM-27 is another cancel bug, fixed in the backend: [Prenotazioni](prenotazioni.md#dem-27-a-cancelled-booking-can-be-cancelled-again).
+
+### DEM-27: A cancelled booking can be cancelled again
+- **Type**: bug
+- **Resolved**: 2026-11-06 (Jira ticket closed as Done); fix committed on 2026-09-16 by Luca Bianchi (commit 379e9f7)
+- **Symptom**: calling `POST /api/bookings/{id}/cancel` twice on the same booking, for example a double click on CONFERMA ANNULLAMENTO in the "Annulla prenotazione" dialog on a slow network, succeeded both times. The second call replaced the reason (`cancelReason`) and the time (`cancelledAt`) of the first cancellation. Label COLLAUDO.
+- **Search terms**: `only a CONFERMATA booking can be cancelled`, `409`, `CONFLICT`, `ANNULLATA`, `CONFERMA ANNULLAMENTO`, `Annulla prenotazione`, `Annulla`, `/prenotazioni`, `POST /api/bookings/{id}/cancel`, `cancel booking twice`, `double click cancel`, `cancel reason overwritten`, `cancelled booking cancelled again`, `prenotazione annullata due volte`, `motivo annullamento sovrascritto`, `doppio click annulla prenotazione`
+- **Root cause**: `Booking.cancel(reason)`, introduced with DEM-17, set the status to `ANNULLATA` and overwrote `cancelReason` and `cancelledAt` without checking the current status, so a booking that was already cancelled (or in any other status) could be cancelled again. (**confirmed**: commit 379e9f7 message and Luca Bianchi's comment on the ticket, 2026-11-06)
+- **Fix**: commit 379e9f7, `backend/src/main/java/com/mediagenda/booking/Booking.java`: `cancel` now throws `ConflictException("status: only a CONFERMATA booking can be cancelled (<id> is <status>)")` when the status is not `CONFERMATA`, so the API answers HTTP 409 and the first reason and time are kept. Test `BookingServiceTest.cancelsAConfirmedBookingOnlyOnce` (`backend/src/test/java/com/mediagenda/booking/BookingServiceTest.java`) now checks that a second cancel throws `ConflictException`.
+- **How to verify**: run the backend tests (`BookingServiceTest.cancelsAConfirmedBookingOnlyOnce`). Manually: cancel a CONFERMATA booking from `/prenotazioni`, then call `POST /api/bookings/{id}/cancel` again for the same id and check that it returns 409 and that the booking still shows the first reason. (**assumed**: manual steps derived from the ticket description and the code; on the list page the 409 message is expected to appear in the error box through `apiErrors`, not verified)
+- **Prevent recurrence**: none was mentioned in the ticket or the commit. The frontend dialog was not changed, so a double click still sends two requests; the second is now rejected by the backend. (**assumed**: from reading the commit, which touches only the backend)
+- **Related**: DEM-17 (cancel a booking with a reason, commits 2af6918 and b577035, which introduced `Booking.cancel` and the cancel dialog). The dialog and the bookings list are documented in [Prenotazioni](prenotazioni.md).
 
 ### DEM-25: Changing the Struttura keeps the old Erogatore selected
 - **Type**: bug

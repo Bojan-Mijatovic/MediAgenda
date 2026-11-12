@@ -1,4 +1,6 @@
-# frontend/src
+# Shared (forms, dates, layout)
+
+**Code**: `frontend/src/app/shared/`, `frontend/src/app/core/`, `frontend/src/styles.scss`, `backend/src/main/java/com/mediagenda/common/`
 
 The root of the Angular frontend source. It holds the app bootstrap, the `app/` tree (shell, routing, core services and feature modules) and the global stylesheet `styles.scss`. That stylesheet defines the design tokens (CSS custom properties on `:root`, such as `--bg`, `--surface` and `--text`) and the shared classes (`.card`, buttons, tables) that every page uses.
 
@@ -7,7 +9,7 @@ The root of the Angular frontend source. It holds the app bootstrap, the `app/` 
 - `frontend/src/app/app.routes.ts`: the route table (`/agenda`, `/pazienti`, ...).
 - `frontend/src/app/app.component.ts`: the application shell that every route renders inside.
 
-**People who know it**: Marta Ricci (frontend skeleton, 4f35e97), Sara Colombo (shared form styles, c70cf29; DEM-14), Ticket Intelligence Agent (`--patients-bg` token, DEM-32 d9aebf4 and DEM-33 65d2f2a)
+**People who know it**: Marta Ricci (frontend skeleton, 4f35e97), Sara Colombo (shared form styles, c70cf29; DEM-14)
 
 ## Known issues
 
@@ -22,7 +24,4 @@ The root of the Angular frontend source. It holds the app bootstrap, the `app/` 
   - The ticket gives no exact shade, so `#5a0f14` is again a chosen value, not one specified by the reporter (**confirmed**: ticket description and the test comment in 733d3a7). If a different red is requested, change only the `--patients-bg` token.
 - **How to verify**: run the Playwright test `e2e/tests/DEM-33.spec.ts`. It opens `/pazienti`, checks that the body background is clearly dark red (red channel dominant, all channels dark), then navigates to Agenda and checks that the dark red is gone. It failed before the fix. After the fix all 10 browser tests passed and the frontend build passed (ticket comment, 2026-11-06). Manual check: open `/pazienti`, confirm the dark red background and that the white cards are still readable, then go to Agenda and confirm the grey background is back.
 - **Prevent recurrence**: none was mentioned in the ticket. The colour of this page has now changed twice on the same day (DEM-32, then DEM-33) without an exact shade in either ticket. Asking the reporter for the hex value up front would avoid another round (**assumed**: inferred from the ticket history, not stated in the ticket).
-- **Related**: DEM-32 (introduced the `--patients-bg` token and the dark blue that this ticket replaces). DEM-31 (`/agenda` in red, draft PR #14) edits lines next to the same `styles.scss` lines, so expect a merge conflict (ticket analysis comments, 2026-11-06). See also [frontend/src/app/features/patients](frontend-src-app-features-patients.md) and [e2e](e2e.md).
-
-### DEM-32: Pazienti page had no dark blue background
-- Fixed in commit d9aebf4, which added the `--patients-bg` token and the `body.page-pazienti` rule to `styles.scss`. The full entry is in [frontend/src/app/features/patients](frontend-src-app-features-patients.md#dem-32-pazienti-page-had-no-dark-blue-background). The dark blue was replaced by dark red in DEM-33 (above).
+- **Related**: DEM-32 (introduced the `--patients-bg` token and the dark blue that this ticket replaces). DEM-31 (`/agenda` in red, draft PR #14) edits lines next to the same `styles.scss` lines, so expect a merge conflict (ticket analysis comments, 2026-11-06). See also [Pazienti](pazienti.md) and e2e.

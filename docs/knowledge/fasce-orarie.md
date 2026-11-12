@@ -1,4 +1,6 @@
-# frontend/src/app/features/timeslots
+# Fasce orarie
+
+**Code**: `frontend/src/app/features/timeslots/`, `backend/src/main/java/com/mediagenda/timeslot/TimeSlotAdmin`, `backend/src/main/java/com/mediagenda/timeslot/TimeSlotCreate`
 
 The "Fasce orarie" page (`/fasce-orarie`, added by DEM-16) with the "Nuova fascia oraria" form. The operator picks a Struttura and an Erogatore, an agenda name, one or more weekdays, a time range (Dalle / Alle), a validity period (Valida dal / Valida al) and a priority; SALVA FASCE posts one request and the backend creates one recurring slot per selected weekday. Cross-field checks are group validators built with the shared `orderedRange` helper (`frontend/src/app/shared/validators/form-validators.ts`).
 
