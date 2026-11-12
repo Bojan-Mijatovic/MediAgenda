@@ -17,6 +17,7 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-21 | Risorse list shows the code instead of the description | [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md) | 2026-11-06 |
 | DEM-33 | Pazienti background had to change from dark blue to dark red | [frontend/src](frontend-src.md) | 2026-11-06 |
 | DEM-32 | Pazienti page had no dark blue background | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-06 |
 | DEM-5 | PULISCI does not clear the Struttura selection | [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md) | 2026-11-04 |
