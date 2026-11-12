@@ -16,3 +16,4 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 |---|---|---|---|
 | DEM-33 | Pazienti background had to change from dark blue to dark red | [frontend/src](frontend-src.md) | 2026-11-06 |
 | DEM-32 | Pazienti page had no dark blue background | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-06 |
+| DEM-3 | Pazienti paging indicator wrong after a new search | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-04 |
