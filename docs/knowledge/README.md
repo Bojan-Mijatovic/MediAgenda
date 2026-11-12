@@ -9,6 +9,7 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | Pazienti pages: patient search, patient form, `/api/patients` client |
 | [frontend/src](frontend-src.md) | Angular source root: global styles and design tokens, routes, app shell |
 | [e2e](e2e.md) | Playwright browser tests with a mocked backend API |
+| [backend/src/main/java/com/mediagenda/resource](backend-src-main-java-com-mediagenda-resource.md) | Agenda resources (providers / "erogatori"): `GET /api/resources` for the "Risorse" list |
 
 ## Documented tickets
 
@@ -16,4 +17,5 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 |---|---|---|---|
 | DEM-33 | Pazienti background had to change from dark blue to dark red | [frontend/src](frontend-src.md) | 2026-11-06 |
 | DEM-32 | Pazienti page had no dark blue background | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-06 |
+| DEM-4 | Resources endpoint returns inactive erogatori | [backend/src/main/java/com/mediagenda/resource](backend-src-main-java-com-mediagenda-resource.md) | 2026-11-04 |
 | DEM-3 | Pazienti paging indicator wrong after a new search | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-04 |
