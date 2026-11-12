@@ -14,11 +14,13 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 | [frontend/src/app/shared/components/structure-autocomplete](frontend-src-app-shared-components-structure-autocomplete.md) | Shared "Struttura" autocomplete field |
 | [backend/src/main/java/com/mediagenda/structure](backend-src-main-java-com-mediagenda-structure.md) | Structures ("Strutture"): `GET /api/structures?q=` search by code or name for the "Struttura" autocomplete |
 | [backend/src/main/java/com/mediagenda/patient](backend-src-main-java-com-mediagenda-patient.md) | Patient registry API (`/api/patients`): search, get, create and update, one patient per fiscal code |
+| [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | Prenotazioni pages: bookings list (`/prenotazioni`), "Nuova prenotazione" form with free times (`/prenotazioni/nuova`), cancel dialog |
 
 ## Documented tickets
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-24 | Nuova prenotazione keeps offering the time just booked | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |
 | DEM-23 | Saving a patient without changing the fiscal code fails with 409 | [backend/src/main/java/com/mediagenda/patient](backend-src-main-java-com-mediagenda-patient.md) | 2026-11-06 |
 | DEM-22 | Struttura autocomplete ignores lower-case names | [backend/src/main/java/com/mediagenda/structure](backend-src-main-java-com-mediagenda-structure.md) | 2026-11-06 |
 | DEM-21 | Risorse list shows the code instead of the description | [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md) | 2026-11-06 |
