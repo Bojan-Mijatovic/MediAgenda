@@ -17,11 +17,13 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | Prenotazioni pages: bookings list (`/prenotazioni`), "Nuova prenotazione" form with free times (`/prenotazioni/nuova`), cancel dialog |
 | [frontend/src/app/features/timeslots](frontend-src-app-features-timeslots.md) | Fasce orarie page (`/fasce-orarie`): "Nuova fascia oraria" form for recurring provider time slots |
 | [backend/src/main/java/com/mediagenda/booking](backend-src-main-java-com-mediagenda-booking.md) | Bookings API (`/api/bookings`): list, create on a free time, cancel with a reason |
+| [backend/src/main/java/com/mediagenda/report](backend-src-main-java-com-mediagenda-report.md) | Reports API (`/api/reports/monthly-bookings`): bookings per month and structure for the Report page (`/report`) |
 
 ## Documented tickets
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-29 | Monthly report counts cancelled bookings | [backend/src/main/java/com/mediagenda/report](backend-src-main-java-com-mediagenda-report.md) | 2026-11-06 |
 | DEM-28 | Annulla prenotazione accepts "Altro" without a note | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |
 | DEM-27 | A cancelled booking can be cancelled again | [backend/src/main/java/com/mediagenda/booking](backend-src-main-java-com-mediagenda-booking.md) | 2026-11-06 |
 | DEM-26 | A time slot valid for a single day cannot be saved | [frontend/src/app/features/timeslots](frontend-src-app-features-timeslots.md) | 2026-11-06 |
