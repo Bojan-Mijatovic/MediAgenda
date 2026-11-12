@@ -20,6 +20,7 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-25 | Changing the Struttura keeps the old Erogatore selected | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |
 | DEM-24 | Nuova prenotazione keeps offering the time just booked | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |
 | DEM-23 | Saving a patient without changing the fiscal code fails with 409 | [backend/src/main/java/com/mediagenda/patient](backend-src-main-java-com-mediagenda-patient.md) | 2026-11-06 |
 | DEM-22 | Struttura autocomplete ignores lower-case names | [backend/src/main/java/com/mediagenda/structure](backend-src-main-java-com-mediagenda-structure.md) | 2026-11-06 |
