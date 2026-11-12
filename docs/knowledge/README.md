@@ -12,11 +12,13 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 | [backend/src/main/java/com/mediagenda/resource](backend-src-main-java-com-mediagenda-resource.md) | Agenda resources (providers / "erogatori"): `GET /api/resources` for the "Risorse" list |
 | [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md) | Agenda search mask (`/agenda`): structure selection, Risorse list, time slot table, CERCA / PULISCI |
 | [frontend/src/app/shared/components/structure-autocomplete](frontend-src-app-shared-components-structure-autocomplete.md) | Shared "Struttura" autocomplete field |
+| [backend/src/main/java/com/mediagenda/structure](backend-src-main-java-com-mediagenda-structure.md) | Structures ("Strutture"): `GET /api/structures?q=` search by code or name for the "Struttura" autocomplete |
 
 ## Documented tickets
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-22 | Struttura autocomplete ignores lower-case names | [backend/src/main/java/com/mediagenda/structure](backend-src-main-java-com-mediagenda-structure.md) | 2026-11-06 |
 | DEM-21 | Risorse list shows the code instead of the description | [frontend/src/app/features/agenda](frontend-src-app-features-agenda.md) | 2026-11-06 |
 | DEM-33 | Pazienti background had to change from dark blue to dark red | [frontend/src](frontend-src.md) | 2026-11-06 |
 | DEM-32 | Pazienti page had no dark blue background | [frontend/src/app/features/patients](frontend-src-app-features-patients.md) | 2026-11-06 |
