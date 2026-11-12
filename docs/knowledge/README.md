@@ -22,6 +22,7 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-28 | Annulla prenotazione accepts "Altro" without a note | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |
 | DEM-27 | A cancelled booking can be cancelled again | [backend/src/main/java/com/mediagenda/booking](backend-src-main-java-com-mediagenda-booking.md) | 2026-11-06 |
 | DEM-26 | A time slot valid for a single day cannot be saved | [frontend/src/app/features/timeslots](frontend-src-app-features-timeslots.md) | 2026-11-06 |
 | DEM-25 | Changing the Struttura keeps the old Erogatore selected | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |

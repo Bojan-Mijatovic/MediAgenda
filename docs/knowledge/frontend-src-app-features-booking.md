@@ -12,6 +12,17 @@ The Prenotazioni pages. `/prenotazioni` lists bookings with a status filter and 
 
 ## Known issues
 
+### DEM-28: Annulla prenotazione accepts "Altro" without a note
+- **Type**: bug
+- **Resolved**: fix committed 2026-09-18 by Marta Ricci (546652e); Jira ticket closed 2026-11-06
+- **Symptom**: On `/prenotazioni`, in the "Annulla prenotazione" dialog, the operator chose Motivo "Altro" and left "Specificare" empty. CONFERMA ANNULLAMENTO was still enabled, and the booking was cancelled with the reason saved as "Altro: " (no explanation). DEM-17 requires a note for "Altro". The ticket was found in testing (label COLLAUDO).
+- **Search terms**: `Annulla prenotazione`, `CONFERMA ANNULLAMENTO`, `Motivo`, `Altro`, `Specificare`, `Altro: `, `/prenotazioni`, `cancel booking without note`, `cancel reason Other with empty note`, `empty cancellation reason`, `annullamento senza motivazione`, `motivo Altro senza nota`, `Specificare vuoto`
+- **Root cause**: `valid()` in `booking-cancel-dialog.component.ts` only checked that a reason was chosen (`return !!reason`). It ignored the note, so "Altro" with an empty "Specificare" was valid, and `submit()` emitted `Altro: ` followed by the empty trimmed note. (**confirmed**: commit 546652e and Marta Ricci's comment on the ticket, 2026-11-06: "valid() … now requires the note for "Altro", as DEM-17 specifies")
+- **Fix**: Commit 546652e changes `valid()` to `!!reason && (reason !== 'Altro' || note.trim().length > 0)`, so CONFERMA ANNULLAMENTO stays disabled (and `submit()` returns early) until "Specificare" has non-blank text when the Motivo is "Altro". File: `frontend/src/app/features/booking/booking-cancel-dialog.component.ts`. Only the frontend changed.
+- **How to verify**: Open `/prenotazioni`, click Annulla on a CONFERMATA booking, choose Motivo "Altro": CONFERMA ANNULLAMENTO is disabled while "Specificare" is empty or contains only spaces, and becomes enabled once text is typed. The other reasons still enable the button without a note.
+- **Prevent recurrence**: None is mentioned in the ticket or the commit. **Assumed**: the backend does not enforce the rule. `CancelRequest` only requires a non-blank `reason` (`@NotBlank`, max 200), and `BookingService.cancel` trims it, so a direct call to `POST /api/bookings/{id}/cancel` with `"Altro: "` is still accepted (stored as `Altro:`). A backend check and a browser test for the dialog would close this gap.
+- **Related**: DEM-17 (cancel a booking with a reason, which specifies the note for "Altro"; linked as "relates to"). DEM-27 is another cancel bug, fixed in the backend: [backend/src/main/java/com/mediagenda/booking](backend-src-main-java-com-mediagenda-booking.md#dem-27-a-cancelled-booking-can-be-cancelled-again).
+
 ### DEM-25: Changing the Struttura keeps the old Erogatore selected
 - **Type**: bug
 - **Resolved**: fix committed 2026-07-01 by Marta Ricci (a8939f4); Jira ticket closed 2026-11-06
