@@ -15,11 +15,13 @@ Resolved tickets for this project, recorded by component: what users saw, the ro
 | [backend/src/main/java/com/mediagenda/structure](backend-src-main-java-com-mediagenda-structure.md) | Structures ("Strutture"): `GET /api/structures?q=` search by code or name for the "Struttura" autocomplete |
 | [backend/src/main/java/com/mediagenda/patient](backend-src-main-java-com-mediagenda-patient.md) | Patient registry API (`/api/patients`): search, get, create and update, one patient per fiscal code |
 | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | Prenotazioni pages: bookings list (`/prenotazioni`), "Nuova prenotazione" form with free times (`/prenotazioni/nuova`), cancel dialog |
+| [frontend/src/app/features/timeslots](frontend-src-app-features-timeslots.md) | Fasce orarie page (`/fasce-orarie`): "Nuova fascia oraria" form for recurring provider time slots |
 
 ## Documented tickets
 
 | Ticket | Title | Component | Date |
 |---|---|---|---|
+| DEM-26 | A time slot valid for a single day cannot be saved | [frontend/src/app/features/timeslots](frontend-src-app-features-timeslots.md) | 2026-11-06 |
 | DEM-25 | Changing the Struttura keeps the old Erogatore selected | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |
 | DEM-24 | Nuova prenotazione keeps offering the time just booked | [frontend/src/app/features/booking](frontend-src-app-features-booking.md) | 2026-11-06 |
 | DEM-23 | Saving a patient without changing the fiscal code fails with 409 | [backend/src/main/java/com/mediagenda/patient](backend-src-main-java-com-mediagenda-patient.md) | 2026-11-06 |
