@@ -18,7 +18,7 @@ import { Booking, BookingApiService } from './booking-api.service';
         <select id="status-filter" [(ngModel)]="status" (ngModelChange)="load()">
           <option value="">Tutte</option>
           <option value="CONFERMATA">Confermate</option>
-          <option value="ANNULLATE">Annullate</option>
+          <option value="ANNULLATA">Annullate</option>
           <option value="COMPLETATA">Completate</option>
         </select>
         <a class="btn-primary" routerLink="/prenotazioni/nuova" id="new-booking">NUOVA PRENOTAZIONE</a>
