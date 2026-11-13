@@ -8,7 +8,7 @@ import { StructureApiService } from '../../services/structure-api.service';
 
 /**
  * "Struttura" field: type at least 2 characters, pick a structure from the suggestions.
- * Emits `structureSelected` when the user picks one.
+ * Emits `structureSelected` when the user picks one, `structureCleared` when the pick is edited away.
  */
 @Component({
   selector: 'app-structure-autocomplete',
@@ -20,6 +20,8 @@ import { StructureApiService } from '../../services/structure-api.service';
 export class StructureAutocompleteComponent {
   @Input() label: string = LABELS.structure;
   @Output() readonly structureSelected = new EventEmitter<Structure>();
+  /** Emitted when the operator edits or empties the field after picking a structure (DEM-42). */
+  @Output() readonly structureCleared = new EventEmitter<void>();
 
   private readonly api = inject(StructureApiService);
   private readonly query$ = new Subject<string>();
@@ -42,8 +44,10 @@ export class StructureAutocompleteComponent {
   onInput(value: string): void {
     this.text = value;
     // Typing again means the operator is looking for another structure: drop the badge of the previous one.
+    // DEM-42: also tell the parent, so the previous structure is forgotten (e.g. field emptied with the keyboard).
     if (this.selected && value !== this.selected.id) {
       this.selected = null;
+      this.structureCleared.emit();
     }
     this.query$.next(value);
   }

@@ -40,6 +40,11 @@ export class SearchMaskComponent implements OnInit, OnDestroy {
     this.store.selectStructure(structure);
   }
 
+  /** DEM-42: Struttura emptied/edited by hand: forget the previous structure, like PULISCI does. */
+  onStructureCleared(): void {
+    this.store.reset();
+  }
+
   /** Footer PULISCI (DEM-5): reset the store and empty the Struttura field. */
   onClean(): void {
     this.store.reset();

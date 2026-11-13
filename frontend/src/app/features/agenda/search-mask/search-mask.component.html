@@ -8,7 +8,7 @@
   </div>
 
   @if (searchBy === 'struttura') {
-    <app-structure-autocomplete (structureSelected)="onStructureSelected($event)" />
+    <app-structure-autocomplete (structureSelected)="onStructureSelected($event)" (structureCleared)="onStructureCleared()" />
   }
 </section>
 
